@@ -61,11 +61,34 @@
       "matchDatasources": [
         "docker"
       ],
-      "groupName": "container-images",
       "addLabels": [
         "renovate/docker"
       ],
       "minimumReleaseAge": null
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/gchq/cyberchef"
+      ],
+      "groupName": "cyberchef-primary-image",
+      "addLabels": [
+        "renovate/primary-image"
+      ]
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "docker.io/library/busybox"
+      ],
+      "groupName": "cyberchef-test-image",
+      "addLabels": [
+        "renovate/test-image"
+      ]
     },
     {
       "matchManagers": [
