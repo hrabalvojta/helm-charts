@@ -215,6 +215,27 @@
       "semanticCommitScope": "ci",
       "commitMessageTopic": "{{depName}}",
       "commitMessageExtra": "( {{currentVersion}} -> {{newVersion}} )"
+    },
+    {
+      "description": "Bump Helm chart version when container image changes",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "charts/**"
+      ],
+      "bumpVersions": [
+        {
+          "name": "Bump Helm chart version",
+          "filePatterns": [
+            "{{packageFileDir}}/Chart.{yaml,yml}"
+          ],
+          "matchStrings": [
+            "(?:^|\\n)version:\\s*\"?(?<version>\\d+\\.\\d+\\.\\d+)\"?(?:$|\\n)"
+          ],
+          "bumpType": "patch"
+        }
+      ]
     }
   ]
 }
